@@ -1,0 +1,88 @@
+{
+  "source": "public checkpoint evaluated on an ArSAS hold-out split",
+  "model_name": "PRAli22/AraBert-Arabic-Sentiment-Analysis",
+  "base_model": "aubmindlab/bert-base-arabertv02-twitter",
+  "dataset": "arbml/ArSAS",
+  "labels": [
+    "Negative",
+    "Neutral",
+    "Positive",
+    "Mixed"
+  ],
+  "test_size": 1990,
+  "max_len": 96,
+  "preprocessing": "AraBERT preprocessor",
+  "accuracy": 0.8528,
+  "macro_f1": 0.7483,
+  "weighted_f1": 0.8442,
+  "baseline_accuracy": 0.7372,
+  "baseline_macro_f1": 0.6394,
+  "ajgt_binary_accuracy": 0.89,
+  "classification_report": {
+    "Negative": {
+      "precision": 0.8571428571428571,
+      "recall": 0.925575101488498,
+      "f1-score": 0.8900455432661027,
+      "support": 739.0
+    },
+    "Neutral": {
+      "precision": 0.8864628820960698,
+      "recall": 0.8838896952104499,
+      "f1-score": 0.8851744186046512,
+      "support": 689.0
+    },
+    "Positive": {
+      "precision": 0.8185840707964602,
+      "recall": 0.8409090909090909,
+      "f1-score": 0.8295964125560538,
+      "support": 440.0
+    },
+    "Mixed": {
+      "precision": 0.6415094339622641,
+      "recall": 0.2786885245901639,
+      "f1-score": 0.38857142857142857,
+      "support": 122.0
+    },
+    "accuracy": 0.8527638190954774,
+    "macro avg": {
+      "precision": 0.8009248109994128,
+      "recall": 0.7322656030495507,
+      "f1-score": 0.748346950749559,
+      "support": 1990.0
+    },
+    "weighted avg": {
+      "precision": 0.8455490649681419,
+      "recall": 0.8527638190954774,
+      "f1-score": 0.8442497320113732,
+      "support": 1990.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      684,
+      24,
+      18,
+      13
+    ],
+    [
+      39,
+      609,
+      39,
+      2
+    ],
+    [
+      18,
+      48,
+      370,
+      4
+    ],
+    [
+      57,
+      6,
+      25,
+      34
+    ]
+  ],
+  "raw_probe": null,
+  "clean_probe": null
+}
