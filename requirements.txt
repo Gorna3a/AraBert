@@ -2,7 +2,8 @@
 # Install PyTorch first, matching your machine:
 #   CPU:  pip install torch --index-url https://download.pytorch.org/whl/cpu
 #   CUDA: see https://pytorch.org/get-started/locally/
-torch>=2.2
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
 
 transformers==4.46.3
 datasets==3.1.0
