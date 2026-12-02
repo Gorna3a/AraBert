@@ -1,31 +1,18 @@
-# Tested on Python 3.11 / Windows CPU.
-# Install PyTorch first, matching your machine:
-#   CPU:  pip install torch --index-url https://download.pytorch.org/whl/cpu
-#   CUDA: see https://pytorch.org/get-started/locally/
+# Runtime dependencies for the Vercel-hosted AraBERT demo.
+# Entry point: app.py (FastAPI) -> app_arabert.py (Gradio interface) -> transformers + arabert + torch.
+#
+# NOTE: for local notebook work also install: datasets, scikit-learn, matplotlib, seaborn,
+#       ipykernel, nbconvert, nbclient, nbformat (see the previous full requirements set).
+
+# CPU-only torch keeps the serverless bundle small (CUDA wheels are ~2.5 GB).
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.2.2+cpu
 
 transformers==4.46.3
-datasets==3.1.0
-accelerate==1.1.1
-scikit-learn==1.9.1
-pandas>=1.0,<3.0
-matplotlib==3.11.2
-seaborn==0.13.2
-
-# AraBERT preprocessing (old emoji API is required)
 arabert==1.0.1
 emoji==1.4.2
 sentencepiece==0.2.3
 
-# Notebook execution and smoke test
-ipykernel==7.4.0
-nbconvert==7.17.2
-nbclient==0.11.0
-nbformat==5.11.1
-
-# Interactive try-the-model UI
+# Interactive try-the-model UI / Vercel serverless hosting
 gradio>=5,<6
-
-# Vercel serverless hosting (FastAPI entrypoint in app.py)
 fastapi>=0.115,<1
