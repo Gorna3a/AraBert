@@ -130,13 +130,34 @@ Python 3.11 was used to build and test the notebook. A CUDA-enabled PyTorch buil
 
 An interactive Gradio UI is included so you can play with the model during the talk or before the demo.
 
-\\ash
-.\\.venv\\Scripts\\python.exe app_arabert.py
-\
-- Open http://127.0.0.1:7860 (or on Colab: \%pip install -q gradio\ then \rom app_arabert import demo; demo.launch(share=True)\).
+```bash
+.\.venv\Scripts\python.exe app_arabert.py
+```
+
+- Open http://127.0.0.1:7860 (or on Colab: `%pip install -q gradio` then `from app_arabert import demo; demo.launch(share=True)`).
 - Enter an Arabic tweet/sentence; the interface shows the predicted label and all four class probabilities.
 - Toggle the checkbox to compare **raw vs preprocessed** text.
 - Ships with example tweets (positive / negative / neutral / mixed / code-switched).
+
+---
+
+## Deploy to Vercel (optional)
+
+The interactive Gradio app can run as a Vercel serverless function:
+
+- `api/index.py` defines a FastAPI ASGI app that mounts the Gradio interface at the root path.
+- `fastapi` and `gradio>=5,<6` are in `requirements.txt`, so Vercel auto-detects the Python/FastAPI preset and uses this file as the function entrypoint.
+
+Deploy with the Vercel CLI:
+
+    vercel
+    vercel --prod
+
+or via the Vercel GitHub integration by importing the repo `Gorna3a/AraBert`.
+
+Notes:
+
+- The first cold start downloads the AraBERT checkpoint (about 550 MB); watch the serverless bundle size limits (Fluid compute supports larger Python bundles).
 
 ---
 

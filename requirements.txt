@@ -25,3 +25,6 @@ nbformat==5.11.1
 
 # Interactive try-the-model UI
 gradio>=5,<6
+
+# Vercel serverless hosting (FastAPI entrypoint in api/)
+fastapi>=0.115,<1
