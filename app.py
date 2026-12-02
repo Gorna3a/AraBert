@@ -9,8 +9,7 @@ interactive UI at the root path.
 
 Deploy with the Vercel CLI:
 
-    npm i -g vercel
-    vercel        # preview
+    vercel
     vercel --prod
 
 or via the Vercel GitHub integration (import the repo `Gorna3a/AraBert`).

@@ -145,7 +145,7 @@ An interactive Gradio UI is included so you can play with the model during the t
 
 The interactive Gradio app can run as a Vercel serverless function:
 
-- `api/index.py` defines a FastAPI ASGI app that mounts the Gradio interface at the root path.
+- `app.py` defines a FastAPI ASGI app that mounts the Gradio interface at the root path.
 - `fastapi` and `gradio>=5,<6` are in `requirements.txt`, so Vercel auto-detects the Python/FastAPI preset and uses this file as the function entrypoint.
 
 Deploy with the Vercel CLI:
